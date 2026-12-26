@@ -1,0 +1,133 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-core:
+    name: Protocol (simulated bulb)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install tinytuya
+
+      - name: Unit tests
+        run: cargo test -p luma-core
+
+      - name: Build the probe
+        run: cargo build -p luma-core --example probe --release
+
+      - name: Talk to the simulated bulb (3.3, 3.4, 3.5)
+        run: |
+          for v in 3.3 3.4 3.5; do
+            python tests/fake_bulb.py --port 166${v/./} --version $v > fake_$v.log 2>&1 &
+          done
+          sleep 2
+          for v in 3.3 3.4 3.5; do
+            echo "::group::v$v (fixed version)"
+            ./target/release/examples/probe 127.0.0.1 166${v/./} bf00000000000000fake00 0123456789abcdef $v
+            echo "::endgroup::"
+            echo "::group::v$v (detecting the version)"
+            ./target/release/examples/probe 127.0.0.1 166${v/./} bf00000000000000fake00 0123456789abcdef auto
+            echo "::endgroup::"
+          done
+
+      - name: Simulated bulb log
+        if: always()
+        run: tail -n 40 fake_*.log || true
+
+  windows:
+    name: Luma.exe (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test and build (Tauri)
+        working-directory: app
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p luma --color never 2>&1 | tee build.log
+          npx --yes @tauri-apps/cli@2 build 2>&1 | tee -a build.log
+
+      - name: Build errors (annotations)
+        if: failure()
+        working-directory: app
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          log = open("build.log", encoding="utf-8", errors="replace").read()
+          log = re.sub(r"\x1b\[[0-9;]*m", "", log)
+          blocks = re.findall(r"(?ms)^error(?:\[E\d+\])?:.*?(?=^\s*$|^error|^warning)", log)
+          if not blocks:
+              blocks = [log[-3500:]]
+          for b in blocks[:10]:
+              msg = b.strip()[:3000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print("::error title=Build::" + msg)
+          PY
+
+      - name: Collect the files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item target/release/luma.exe out/Luma.exe
+          Copy-Item target/release/bundle/nsis/*.exe out/
+          Get-ChildItem out | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luma-windows
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    # published when the version in app/tauri.conf.json has no release yet
+    if: github.ref == 'refs/heads/main'
+    needs: [test-core, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('app/tauri.conf.json'))['version'])")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          # test versions (2.2.0-teste.1) are never released
+          if [[ "$V" == *-* ]] || gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.v.outputs.new == 'yes'
+        with:
+          name: Luma-windows
+          path: out
+      - name: Create the release
+        if: steps.v.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.v.outputs.tag }}"
+          NOTES=".github/release-notes/${TAG}.md"
+          [ -f "$NOTES" ] || echo "Luma ${TAG}" > "$NOTES"
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "Luma ${TAG#v}" --notes-file "$NOTES" --latest
