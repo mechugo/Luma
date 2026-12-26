@@ -81,6 +81,7 @@ fn build_main(app: &AppHandle) {
         .background_color(tauri::window::Color(11, 11, 15, 255))
         .resizable(true)
         .always_on_top(on_top)
+        .disable_drag_drop_handler() // sem isso o Windows bloqueia arrastar as predefinições
         .visible(false) // aparece quando a página termina de carregar (sem flash branco)
         .center()
         .build();
@@ -227,13 +228,13 @@ fn sync_tray(app: &AppHandle, s: &Snapshot) {
             _ => "Not connected",
         })
     );
+    let Some(tray) = app.tray_by_id("main") else { return };
     let (icon_changed, menu_changed, tip_changed) = {
         let mut look = st.tray_look.lock().unwrap();
         let r = (look.1 != rgb, look.0 != s.light.on, look.2 != tip);
         *look = (s.light.on, rgb, tip.clone());
         r
     };
-    let Some(tray) = app.tray_by_id("main") else { return };
     if icon_changed {
         let _ = tray.set_icon(Some(icons::tray(rgb)));
     }
@@ -689,8 +690,8 @@ fn pick_device(app: AppHandle, st: State<'_, AppState>, dev: CloudDevice) -> Pub
 }
 
 #[tauri::command]
-async fn scan(app: AppHandle) -> Result<Value, String> {
-    let id = app.state::<AppState>().cfg.lock().unwrap().device_id.clone();
+async fn scan(id: String) -> Result<Value, String> {
+    let id = id.trim().to_string();
     let found = tauri::async_runtime::spawn_blocking(move || {
         discover::listen(Some(&id), std::time::Duration::from_secs(8))
             .into_iter()
@@ -747,6 +748,8 @@ fn main() {
                     }
                 })
                 .build(app)?;
+            // o primeiro estado pode ter chegado antes de a bandeja existir
+            sync_tray(&handle, &app.state::<AppState>().ctl.snapshot());
 
             // flyout pronto de antemão: abre instantâneo
             let _ = build_flyout(&handle);

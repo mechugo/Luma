@@ -530,7 +530,7 @@
   /** Configuração nova: atualiza o nome da lâmpada e, se mudou, o idioma da tela toda. */
   function useConfig(c) {
     CFG = c;
-    if (Lang.set(CFG.locale)) { fillLangs(); setEditing(editing); renderSchedule(); render(); }
+    if (Lang.set(CFG.locale)) { fillLangs(); setEditing(editing); renderSchedule(); render(); if (devices) listDevices(devices); }
     $('#devName').textContent = CFG.device_name || tr('Bulb');
   }
 
@@ -559,7 +559,9 @@
   };
   $('#bLogout').onclick = async () => { CFG = await call('logout'); fillSheet(); toast(tr('Signed out')); };
 
+  let devices = null;
   function listDevices(devs) {
+    devices = devs;
     const box = $('#devList');
     if (!devs.length) { box.innerHTML = `<div class="row"><span class="caption" style="margin:0">${tr('No devices in this account.')}</span></div>`; return; }
     box.innerHTML = '';
@@ -580,8 +582,10 @@
     toast(tr(d.key ? 'Local key found' : 'Bulb selected'));
   }
   $('#bScan').onclick = () => busy($('#bScan'), async () => {
+    const id = $('#iId').value.trim();
+    if (!id) { $('#iId').focus(); return toast(tr('Type the bulb ID first')); }
     toast(tr('Searching the network…'));
-    const r = await call('scan');
+    const r = await call('scan', { id });
     if (r.ok) { $('#iIp').value = r.ip; if (r.version) { vSel = String(r.version); placeV(Math.max(0, VERS.indexOf(vSel))); } toast(tr('Found at {ip}', { ip: r.ip })); }
     else toast(tr('Not found yet. Save, and Luma will scan the network.'));
   });

@@ -1,7 +1,7 @@
 // Interface language. English is the base: tr('Save') returns the text itself when
 // there is no translation. The language comes from Rust (config.locale).
 window.Lang = (() => {
-  let cur = 'en';
+  let cur = 'en', ready = false;
   // name of each language in itself, so anyone can find theirs
   const NAMES = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano',
     ja: '日本語', ko: '한국어', ru: 'Русский', zh: '中文' };
@@ -25,7 +25,8 @@ window.Lang = (() => {
     l = l === 'en' || window.LOCALES[l] ? l : 'en';
     const changed = l !== cur;
     cur = l;
-    apply();
+    // sem mudança, não mexe: apply() devolveria o texto inicial a quem já mudou (status etc.)
+    if (changed || !ready) { ready = true; apply(); }
     return changed;
   }
   return { tr, set, NAMES };

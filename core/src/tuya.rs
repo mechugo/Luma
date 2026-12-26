@@ -65,10 +65,10 @@ impl fmt::Display for TuyaError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             TuyaError::Io(e) => write!(f, "network: {e}"),
-            TuyaError::KeyOrVersion => write!(f, "wrong local key or version"),
+            TuyaError::KeyOrVersion => write!(f, "Wrong local key or version."),
             TuyaError::DataUnvalid => write!(f, "the bulb refused the request (device22)"),
             TuyaError::Protocol(s) => write!(f, "protocol: {s}"),
-            TuyaError::Timeout | TuyaError::Unreachable => write!(f, "the bulb did not answer"),
+            TuyaError::Timeout | TuyaError::Unreachable => write!(f, "The bulb didn't answer."),
         }
     }
 }

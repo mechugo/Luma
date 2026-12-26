@@ -1,6 +1,6 @@
 [package]
 name = "luma"
-version = "2.2.0"
+version = "2.2.1"
 edition = "2021"
 description = "Control Positivo and Tuya smart bulbs from Windows"
 license = "MIT"

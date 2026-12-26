@@ -14,7 +14,7 @@ Feito para a **Smart Lâmpada Wi-Fi RGB+ Positivo**, e também funciona com outr
 ![As abas Branco, Cenas, Minhas e Horários](docs/screenshots/tabs.png)
 
 - **A um clique do relógio.** Clique esquerdo no ícone da bandeja abre um painel com suas luzes, brilho e liga/desliga. Clique direito abre um menu com todas as predefinições.
-- **Cor, branco e cenas.** Roda de cor, branco de 2700 K a 6500 K e 10 cenas animadas pela própria lâmpada.
+- **Cor, branco e cenas.** Roda de cor, branco de 2700 K a 6500 K e 10 cenas que a própria lâmpada executa.
 - **Minhas luzes.** Salve a luz que você gosta, renomeie e arraste para reordenar.
 - **Horários.** Escolha a cor de cada parte do dia. Se a lâmpada estiver apagada, a cor muda quando ela acender: o Luma nunca liga a lâmpada sozinho.
 - **Controle local.** O Luma fala direto com a lâmpada pelo Wi-Fi. A nuvem é só o plano B.

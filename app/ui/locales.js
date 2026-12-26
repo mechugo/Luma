@@ -155,7 +155,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "Sessão expirada. Entre de novo.",
   "Too many attempts. Wait a few minutes.": "Muitas tentativas. Espere alguns minutos.",
   "The bulb is offline.": "A lâmpada está offline.",
-  "No connection to the server.": "Sem conexão com o servidor."
+  "No connection to the server.": "Sem conexão com o servidor.",
+  "Type the bulb ID first": "Digite o ID da lâmpada primeiro",
+  "The bulb didn't answer.": "A lâmpada não respondeu."
  },
  "es": {
   "Keep on top": "Mantener siempre visible",
@@ -311,7 +313,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "La sesión caducó. Entra de nuevo.",
   "Too many attempts. Wait a few minutes.": "Demasiados intentos. Espera unos minutos.",
   "The bulb is offline.": "La bombilla está sin conexión.",
-  "No connection to the server.": "Sin conexión con el servidor."
+  "No connection to the server.": "Sin conexión con el servidor.",
+  "Type the bulb ID first": "Escribe primero el ID de la bombilla",
+  "The bulb didn't answer.": "La bombilla no respondió."
  },
  "fr": {
   "Keep on top": "Toujours au premier plan",
@@ -467,7 +471,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "Session expirée. Reconnectez-vous.",
   "Too many attempts. Wait a few minutes.": "Trop de tentatives. Attendez quelques minutes.",
   "The bulb is offline.": "L'ampoule est hors ligne.",
-  "No connection to the server.": "Pas de connexion au serveur."
+  "No connection to the server.": "Pas de connexion au serveur.",
+  "Type the bulb ID first": "Saisissez d'abord l'ID de l'ampoule",
+  "The bulb didn't answer.": "L'ampoule n'a pas répondu."
  },
  "de": {
   "Keep on top": "Immer im Vordergrund",
@@ -547,7 +553,7 @@ window.LOCALES = {
   "Cool": "Kalt",
   "Daylight": "Tag",
   "Delete": "Löschen",
-  "Save current": "Aktuelle",
+  "Save current": "Speichern",
   "Click to rename · drag to reorder": "Klicken zum Umbenennen · Ziehen zum Sortieren",
   "Saves the current color.": "Speichert die aktuelle Farbe.",
   "Saves the scene “{name}”.": "Speichert die Szene „{name}“.",
@@ -623,7 +629,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "Sitzung abgelaufen. Bitte erneut anmelden.",
   "Too many attempts. Wait a few minutes.": "Zu viele Versuche. Bitte einige Minuten warten.",
   "The bulb is offline.": "Die Lampe ist offline.",
-  "No connection to the server.": "Keine Verbindung zum Server."
+  "No connection to the server.": "Keine Verbindung zum Server.",
+  "Type the bulb ID first": "Zuerst die Lampen-ID eingeben",
+  "The bulb didn't answer.": "Die Lampe antwortet nicht."
  },
  "it": {
   "Keep on top": "Tieni in primo piano",
@@ -779,7 +787,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "Sessione scaduta. Accedi di nuovo.",
   "Too many attempts. Wait a few minutes.": "Troppi tentativi. Attendi qualche minuto.",
   "The bulb is offline.": "La lampadina è offline.",
-  "No connection to the server.": "Nessuna connessione al server."
+  "No connection to the server.": "Nessuna connessione al server.",
+  "Type the bulb ID first": "Inserisci prima l'ID della lampadina",
+  "The bulb didn't answer.": "La lampadina non ha risposto."
  },
  "ja": {
   "Keep on top": "常に手前に表示",
@@ -790,7 +800,7 @@ window.LOCALES = {
   "Color": "カラー",
   "White": "白",
   "Scenes": "シーン",
-  "Mine": "マイ",
+  "Mine": "保存済み",
   "Schedule": "時間",
   "Save as preset": "プリセットとして保存",
   "My lights": "マイライト",
@@ -935,7 +945,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "セッションの有効期限が切れました。もう一度サインインしてください。",
   "Too many attempts. Wait a few minutes.": "試行回数が多すぎます。数分待ってください。",
   "The bulb is offline.": "電球はオフラインです。",
-  "No connection to the server.": "サーバーに接続できません。"
+  "No connection to the server.": "サーバーに接続できません。",
+  "Type the bulb ID first": "先に電球の ID を入力してください",
+  "The bulb didn't answer.": "電球が応答しません。"
  },
  "ko": {
   "Keep on top": "항상 위에 표시",
@@ -1091,7 +1103,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "세션이 만료되었습니다. 다시 로그인하세요.",
   "Too many attempts. Wait a few minutes.": "시도가 너무 많습니다. 몇 분 기다리세요.",
   "The bulb is offline.": "전구가 오프라인입니다.",
-  "No connection to the server.": "서버에 연결할 수 없습니다."
+  "No connection to the server.": "서버에 연결할 수 없습니다.",
+  "Type the bulb ID first": "먼저 전구 ID를 입력하세요",
+  "The bulb didn't answer.": "전구가 응답하지 않습니다."
  },
  "ru": {
   "Keep on top": "Поверх всех окон",
@@ -1247,7 +1261,9 @@ window.LOCALES = {
   "Session expired. Sign in again.": "Сеанс истёк. Войдите снова.",
   "Too many attempts. Wait a few minutes.": "Слишком много попыток. Подождите несколько минут.",
   "The bulb is offline.": "Лампа не в сети.",
-  "No connection to the server.": "Нет связи с сервером."
+  "No connection to the server.": "Нет связи с сервером.",
+  "Type the bulb ID first": "Сначала введите ID лампы",
+  "The bulb didn't answer.": "Лампа не отвечает."
  },
  "zh": {
   "Keep on top": "窗口置顶",
@@ -1403,6 +1419,8 @@ window.LOCALES = {
   "Session expired. Sign in again.": "会话已过期，请重新登录。",
   "Too many attempts. Wait a few minutes.": "尝试次数过多，请等待几分钟。",
   "The bulb is offline.": "灯泡已离线。",
-  "No connection to the server.": "无法连接到服务器。"
+  "No connection to the server.": "无法连接到服务器。",
+  "Type the bulb ID first": "请先输入灯泡 ID",
+  "The bulb didn't answer.": "灯泡没有响应。"
  }
 };

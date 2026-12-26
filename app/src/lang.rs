@@ -21,6 +21,12 @@ const BUILTIN: [(&str, &str); 9] = [
     ("por_do_sol", "Sunset"),
 ];
 
+/// Nomes que o app sugere sozinho; valem para a luz de um horário sem predefinição.
+const AUTO: [&str; 22] = [
+    "Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink", "White", "Warm white", "Cool white",
+    "Neutral white", "Night", "Reading", "Focus", "Relax", "Candle", "Sunset", "Ocean", "Aurora", "Rainbow", "Party",
+];
+
 static CURRENT: RwLock<String> = RwLock::new(String::new());
 
 fn table() -> &'static Table {
@@ -54,8 +60,13 @@ pub fn current() -> String {
 
 /// Só troca o nome se ele ainda for o de fábrica, em qualquer idioma.
 fn localize(p: &mut Preset, lang: &str) {
-    let Some((_, key)) = BUILTIN.iter().find(|(id, _)| *id == p.id) else { return };
-    if p.name == *key || table().values().any(|t| t.get(*key) == Some(&p.name)) {
+    let is = |key: &str| p.name == key || table().values().any(|t| t.get(key) == Some(&p.name));
+    let key = if p.id.is_empty() {
+        AUTO.into_iter().find(|k| is(k))
+    } else {
+        BUILTIN.iter().find(|(id, _)| *id == p.id).map(|b| b.1).filter(|k| is(k))
+    };
+    if let Some(key) = key {
         p.name = get(lang, key);
     }
 }
@@ -84,7 +95,7 @@ mod tests {
             k.sort();
             assert_eq!(k, keys, "{lang}");
         }
-        for (_, key) in BUILTIN {
+        for key in BUILTIN.into_iter().map(|b| b.1).chain(AUTO) {
             assert!(t["pt"].contains_key(key), "{key}");
         }
     }
@@ -109,5 +120,12 @@ mod tests {
         p.name = "Sala".into();
         localize(&mut p, "en");
         assert_eq!(p.name, "Sala");
+        // luz avulsa de um horário: segue o nome sugerido, não o digitado
+        let mut p = Preset { name: "Amarelo".into(), ..Default::default() };
+        localize(&mut p, "en");
+        assert_eq!(p.name, "Yellow");
+        let mut p = Preset { id: "p1f".into(), name: "Amarelo".into(), ..Default::default() };
+        localize(&mut p, "en");
+        assert_eq!(p.name, "Amarelo", "predefinição do usuário");
     }
 }

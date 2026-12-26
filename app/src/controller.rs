@@ -163,7 +163,7 @@ impl Worker {
             transport: self.transport.name(),
             latency: self.latency,
             kind: self.kind,
-            error: self.error.clone(),
+            error: tr(&self.error), // erros da nuvem e da lâmpada chegam em inglês
             configured,
         };
         let changed = {
@@ -231,7 +231,10 @@ impl Worker {
                 set_look(l, &pr);
                 p.look = true;
             }
-            Cmd::Reconfigure => *reconnect = true,
+            Cmd::Reconfigure => {
+                self.error.clear(); // a mensagem antiga pode não valer mais
+                *reconnect = true;
+            }
             Cmd::Stop => return false,
         }
         true
